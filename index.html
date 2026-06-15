@@ -1,0 +1,1744 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundamentos del Ingeniero Multimedia UNAD</title>
+  <meta name="description" content="SPA corporativa de Fundamentos del Ingeniero Multimedia UNAD con experiencias interactivas, animaciones avanzadas y diseño premium." />
+  <style>
+    :root {
+      --unad-blue: #002349;
+      --electric-blue: #005c99;
+      --gold: #ffd700;
+      --dark: #08111f;
+      --surface: #101c2d;
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --border: rgba(255, 255, 255, 0.12);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.32);
+      --radius: 28px;
+      --transition: 280ms ease;
+      --max-width: 1200px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: var(--text);
+      background: radial-gradient(circle at top, rgba(0, 92, 153, 0.24), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(255, 215, 0, 0.14), transparent 24%),
+        var(--dark);
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+      background: transparent;
+      line-height: 1.65;
+    }
+
+    button,
+    [role='button'],
+    a {
+      font: inherit;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .page-shell {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+    }
+
+    .hero-background,
+    .section-background {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background: radial-gradient(circle at top left, rgba(0, 92, 153, 0.14), transparent 22%),
+        radial-gradient(circle at right, rgba(255, 215, 0, 0.08), transparent 18%);
+    }
+
+    .hero-background::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(0, 92, 153, 0.16), transparent 40%, rgba(12, 18, 36, 0.8));
+      mix-blend-mode: screen;
+    }
+
+    .hero-background::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, rgba(208, 231, 255, 0.07), transparent 35%);
+      opacity: 0.85;
+    }
+
+    header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      width: 100%;
+      backdrop-filter: blur(20px);
+      background: rgba(8, 17, 31, 0.52);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+      transition: transform 300ms ease, background 400ms ease, border-color 400ms ease;
+    }
+
+    header.scrolled {
+      background: rgba(8, 17, 31, 0.86);
+      transform: translateY(0);
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .nav-container {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-identity {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.9), rgba(0, 92, 153, 0.95));
+      border-radius: 18px;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+      color: var(--dark);
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand span {
+      display: block;
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+    }
+
+    nav {
+      display: grid;
+      grid-template-columns: repeat(4, auto);
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .nav-link {
+      position: relative;
+      padding: 0.75rem 0.7rem;
+      color: var(--text-soft);
+      text-decoration: none;
+      border-radius: 999px;
+      transition: color var(--transition), transform var(--transition), background var(--transition);
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--text);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    .nav-link.active {
+      color: var(--gold);
+      background: rgba(255, 255, 255, 0.06);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: 4px;
+      width: 24px;
+      height: 4px;
+      border-radius: 999px;
+      transform: translateX(-50%) scaleX(0);
+      background: linear-gradient(90deg, var(--electric-blue), var(--gold));
+      transition: transform var(--transition);
+    }
+
+    .nav-link.active::after {
+      transform: translateX(-50%) scaleX(1);
+    }
+
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      padding: 7.5rem 1.5rem 4rem;
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 760px;
+      display: grid;
+      gap: 1.4rem;
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 900ms ease, transform 900ms ease;
+    }
+
+    .hero-content.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--gold);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 0.9rem;
+      height: 0.9rem;
+      border-radius: 50%;
+      background: var(--electric-blue);
+      box-shadow: 0 0 18px rgba(0, 92, 153, 0.45);
+    }
+
+    h1 {
+      font-size: clamp(3rem, 5vw, 5.2rem);
+      line-height: 0.98;
+      letter-spacing: -0.04em;
+      text-transform: uppercase;
+      max-width: 11ch;
+      color: #eef5ff;
+    }
+
+    .hero-copy {
+      font-size: 1.05rem;
+      max-width: 680px;
+      color: var(--text-soft);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .cta-button {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem 1.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(135deg, rgba(0, 92, 153, 0.96), rgba(255, 215, 0, 0.15));
+      color: var(--text);
+      font-weight: 700;
+      box-shadow: 0 20px 50px rgba(0, 92, 153, 0.18);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .cta-button::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 20%, rgba(255, 255, 255, 0.32), transparent 45%);
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 24px 70px rgba(0, 92, 153, 0.24);
+    }
+
+    .cta-button:hover::before {
+      opacity: 1;
+    }
+
+    .cta-button:focus-visible {
+      outline: 2px solid rgba(255, 215, 0, 0.9);
+      outline-offset: 4px;
+    }
+
+    .label-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      padding: 0.9rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-soft);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.95rem;
+    }
+
+    .label-note span {
+      display: inline-flex;
+      width: 0.85rem;
+      height: 0.85rem;
+      background: rgba(255, 215, 0, 0.85);
+      border-radius: 50%;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.25);
+    }
+
+    .hero-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 18px rgba(255, 255, 255, 0.18);
+      opacity: 0.85;
+      animation: floatAnimation linear infinite;
+    }
+
+    .particle:nth-child(odd) { width: 6px; height: 6px; }
+    .particle:nth-child(even) { width: 10px; height: 10px; }
+
+    .hero-wave {
+      position: absolute;
+      right: -12%;
+      top: 18%;
+      width: 48rem;
+      height: 48rem;
+      background: radial-gradient(circle, rgba(0, 92, 153, 0.24), transparent 60%);
+      filter: blur(32px);
+      opacity: 0.72;
+      transform: translate3d(0, 0, 0);
+    }
+
+    @keyframes floatAnimation {
+      0% { transform: translateY(0) translateX(0) scale(1); }
+      50% { transform: translateY(-28px) translateX(12px) scale(0.9); }
+      100% { transform: translateY(0) translateX(-6px) scale(1); }
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.5rem 4rem;
+    }
+
+    .section {
+      display: grid;
+      gap: 2.5rem;
+      padding-top: 3rem;
+      position: relative;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      max-width: 680px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2.1rem, 4vw, 3rem);
+      letter-spacing: -0.05em;
+      color: #f3f8fc;
+    }
+
+    .section-heading p {
+      color: var(--text-soft);
+      max-width: 720px;
+      font-size: 1rem;
+    }
+
+    .glass-panel {
+      background: rgba(16, 28, 45, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      padding: 2rem;
+      overflow: hidden;
+      backdrop-filter: blur(18px);
+      position: relative;
+    }
+
+    .glass-panel::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 40%);
+      pointer-events: none;
+    }
+
+    .section-grid {
+      display: grid;
+      gap: 2rem;
+    }
+
+    .columns-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.14fr) minmax(320px, 0.86fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .accordion-item {
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      transition: transform var(--transition), border-color var(--transition);
+    }
+
+    .accordion-item:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 255, 255, 0.14);
+    }
+
+    .accordion-trigger {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      width: 100%;
+      padding: 1.4rem 1.5rem;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      border: none;
+      text-align: left;
+      transition: background var(--transition);
+    }
+
+    .accordion-trigger:hover,
+    .accordion-trigger:focus-visible {
+      background: rgba(255, 255, 255, 0.05);
+      outline: none;
+    }
+
+    .accordion-title {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .pill-icon {
+      width: 3rem;
+      height: 3rem;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+      color: var(--gold);
+      flex-shrink: 0;
+      font-size: 1.2rem;
+    }
+
+    .accordion-chevron {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 2.4rem;
+      height: 2.4rem;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      transition: transform var(--transition);
+    }
+
+    .accordion-chevron.open {
+      transform: rotate(180deg);
+    }
+
+    .accordion-panel {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-panel[data-open='true'] {
+      max-height: 560px;
+    }
+
+    .accordion-body {
+      padding: 0 1.5rem 1.75rem;
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    .media-card {
+      display: grid;
+      gap: 1.5rem;
+      min-height: 560px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 32px;
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .media-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .media-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .media-subtitle {
+      color: var(--text-soft);
+      font-size: 0.96rem;
+      max-width: 20rem;
+    }
+
+    .player-status {
+      position: absolute;
+      top: 1.75rem;
+      right: 1.75rem;
+      padding: 0.7rem 1rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-size: 0.9rem;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .player-controls {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 0.65rem;
+    }
+
+    .player-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 58px;
+      border: none;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), box-shadow var(--transition);
+      position: relative;
+      overflow: hidden;
+      font-weight: 700;
+    }
+
+    .player-button:hover,
+    .player-button:focus-visible {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.15);
+      outline: none;
+    }
+
+    .player-button::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.12), transparent 45%);
+      opacity: 0;
+      transition: opacity 220ms ease;
+    }
+
+    .player-button:active::after {
+      opacity: 1;
+    }
+
+    .progress-track {
+      margin-top: 1.5rem;
+      width: 100%;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(0, 92, 153, 0.95), rgba(255, 215, 0, 0.9));
+      transition: width 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .progress-label {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.85rem;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .equalizer {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 0.65rem;
+      margin-top: 1.5rem;
+      align-items: end;
+      height: 170px;
+    }
+
+    .band {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 0.28;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .band::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.95), rgba(0, 92, 153, 0.95));
+      transform-origin: bottom;
+      transform: scaleY(0.14);
+      transition: transform 220ms ease;
+    }
+
+    .band.playing::before {
+      animation: wave 0.9s ease-in-out infinite alternate;
+    }
+
+    .band.paused::before {
+      transform: scaleY(0.08);
+      opacity: 0.6;
+    }
+
+    .band.completed::before {
+      transform: scaleY(0.98);
+      opacity: 0.85;
+    }
+
+    @keyframes wave {
+      from { transform: scaleY(0.18); }
+      to { transform: scaleY(0.82); }
+    }
+
+    .profile-panel {
+      display: grid;
+      gap: 2rem;
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .video-shell {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      min-height: 310px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .video-thumb {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 1.5rem;
+      background: linear-gradient(180deg, rgba(0, 36, 73, 0.72), rgba(0, 36, 73, 1));
+      color: var(--text);
+      text-align: center;
+    }
+
+    .video-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.12), transparent 28%);
+      opacity: 0.7;
+    }
+
+    .video-thumb-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 1rem;
+      max-width: 22rem;
+    }
+
+    .video-thumb h3 {
+      font-size: 1.65rem;
+      letter-spacing: -0.04em;
+    }
+
+    .video-thumb p {
+      color: rgba(248, 250, 252, 0.72);
+      font-size: 0.98rem;
+    }
+
+    .play-floating {
+      position: relative;
+      width: 4.3rem;
+      height: 4.3rem;
+      display: grid;
+      place-items: center;
+      margin-inline: auto;
+      border-radius: 50%;
+      background: rgba(255, 215, 0, 0.95);
+      box-shadow: 0 24px 70px rgba(255, 215, 0, 0.2);
+      z-index: 1;
+      transition: transform var(--transition);
+    }
+
+    .play-floating:hover {
+      transform: scale(1.04);
+    }
+
+    .play-floating::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 55%);
+    }
+
+    .play-icon {
+      position: relative;
+      width: 0;
+      height: 0;
+      border-left: 14px solid var(--dark);
+      border-top: 12px solid transparent;
+      border-bottom: 12px solid transparent;
+      margin-left: 3px;
+      z-index: 1;
+    }
+
+    .video-spinner,
+    .video-player {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+
+    .video-spinner.active,
+    .video-player.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .spinner-ring {
+      width: 4.5rem;
+      height: 4.5rem;
+      border: 6px solid rgba(255, 255, 255, 0.14);
+      border-top-color: var(--gold);
+      border-radius: 50%;
+      animation: spin 1.2s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .video-player-card {
+      width: 100%;
+      max-width: 760px;
+      background: rgba(1, 10, 22, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 2rem;
+      border-radius: 28px;
+      display: grid;
+      gap: 1.3rem;
+      box-shadow: var(--shadow);
+    }
+
+    .video-player-card h4 {
+      font-size: 1.25rem;
+      color: var(--text);
+    }
+
+    .video-progress {
+      width: 100%;
+      height: 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .video-progress-bar {
+      width: 0;
+      height: 100%;
+      background: linear-gradient(90deg, var(--electric-blue), var(--gold));
+      transition: width 260ms ease;
+    }
+
+    .video-timer {
+      display: flex;
+      justify-content: space-between;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .career-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 22px 70px rgba(0, 0, 0, 0.28);
+      padding: 1.7rem;
+      display: grid;
+      gap: 1.2rem;
+      transition: transform var(--transition), box-shadow var(--transition);
+      perspective: 1200px;
+      transform-style: preserve-3d;
+    }
+
+    .career-card:hover {
+      transform: translateY(-8px) rotateX(2deg) rotateY(1deg);
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.35);
+    }
+
+    .career-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent 55%);
+      pointer-events: none;
+    }
+
+    .career-card h3 {
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+
+    .career-card p {
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      line-height: 1.75;
+    }
+
+    .career-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .secondary-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.95rem 1.2rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .secondary-button:hover,
+    .secondary-button:focus-visible {
+      transform: translateY(-1px);
+      background: rgba(255, 255, 255, 0.1);
+      outline: none;
+    }
+
+    .impact-shell {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .impact-panel {
+      display: grid;
+      gap: 1.2rem;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(0, 92, 153, 0.16), rgba(255, 215, 0, 0.08));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+    }
+
+    .impact-panel h3 {
+      color: var(--text);
+      font-size: 1.4rem;
+    }
+
+    .impact-panel p {
+      color: var(--text-soft);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: 32px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: var(--shadow);
+      min-height: 380px;
+    }
+
+    .slides {
+      display: flex;
+      transition: transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+      width: 300%;
+    }
+
+    .slide {
+      flex: 1 0 100%;
+      padding: 2rem;
+      display: grid;
+      gap: 1.15rem;
+      min-height: 380px;
+    }
+
+    .slide h3 {
+      font-size: 1.7rem;
+      color: var(--text);
+    }
+
+    .slide p {
+      color: var(--text-soft);
+      font-size: 0.98rem;
+      line-height: 1.8;
+    }
+
+    .carousel-controls {
+      position: absolute;
+      inset: auto 1.25rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      width: calc(100% - 2.5rem);
+      pointer-events: none;
+    }
+
+    .carousel-button {
+      pointer-events: auto;
+      width: 3rem;
+      height: 3rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(16, 28, 45, 0.78);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .carousel-button:hover,
+    .carousel-button:focus-visible {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+
+    .dots {
+      position: absolute;
+      bottom: 1.15rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 0.7rem;
+      z-index: 2;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .dot.active {
+      background: linear-gradient(135deg, var(--electric-blue), var(--gold));
+      transform: scale(1.2);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 17, 31, 0.78);
+      backdrop-filter: blur(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms ease;
+      z-index: 120;
+      display: grid;
+      place-items: center;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-panel {
+      width: min(96%, 760px);
+      max-height: min(92vh, 820px);
+      overflow-y: auto;
+      background: rgba(12, 22, 38, 0.98);
+      padding: 2rem;
+      border-radius: 32px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: var(--shadow);
+      transform: translateY(24px) scale(0.96);
+      opacity: 0;
+      transition: opacity 280ms ease, transform 280ms ease;
+    }
+
+    .modal-backdrop.open .modal-panel {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    .modal-header h3 {
+      font-size: 1.6rem;
+      color: var(--text);
+    }
+
+    .modal-close {
+      width: 2.8rem;
+      height: 2.8rem;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition);
+    }
+
+    .modal-close:hover,
+    .modal-close:focus-visible {
+      transform: scale(1.05);
+      background: rgba(255, 255, 255, 0.12);
+      outline: none;
+    }
+
+    .modal-content {
+      display: grid;
+      gap: 1.2rem;
+      color: var(--text-soft);
+      line-height: 1.8;
+    }
+
+    .modal-content h4 {
+      color: var(--text);
+      font-size: 1.08rem;
+      margin-top: 1.2rem;
+    }
+
+    .modal-content ul {
+      display: grid;
+      gap: 0.9rem;
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .modal-content li {
+      padding-left: 1.1rem;
+      position: relative;
+    }
+
+    .modal-content li::before {
+      content: '•';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+    }
+
+    .footer {
+      display: grid;
+      place-items: center;
+      padding: 2rem 1.5rem 3rem;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+      text-align: center;
+    }
+
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 780ms ease, transform 780ms ease;
+    }
+
+    .scroll-reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .columns-two {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-container {
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      nav {
+        justify-content: center;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding-top: 6.5rem;
+      }
+
+      .nav-link {
+        padding: 0.65rem 0.75rem;
+        font-size: 0.95rem;
+      }
+
+      .section {
+        padding-top: 2rem;
+      }
+
+      .glass-panel {
+        padding: 1.6rem;
+      }
+
+      .media-card {
+        min-height: auto;
+      }
+
+      .career-card {
+        padding: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header id="topHeader">
+      <div class="nav-container">
+        <a href="#inicio" class="brand" aria-label="Inicio UNAD">
+          <span class="brand-identity">U</span>
+          <span>Ingeniería Multimedia</span>
+        </a>
+        <nav aria-label="Navegación principal">
+          <a class="nav-link active" href="#inicio">Inicio</a>
+          <a class="nav-link" href="#pilares">Pilares</a>
+          <a class="nav-link" href="#perfil">Perfil</a>
+          <a class="nav-link" href="#impacto">Impacto</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero" id="inicio" aria-label="Hero Experience">
+      <div class="hero-background"></div>
+      <div class="hero-wave"></div>
+      <div class="hero-particles" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="eyebrow">Formulario premium</span>
+        <h1>Fundamentos del Ingeniero Multimedia UNAD</h1>
+        <p class="hero-copy">Presentamos la disciplina como convergencia entre tecnología, creatividad, innovación y transformación digital, diseñada para estudiantes que buscan impactar la industria audiovisual, interactiva y de experiencias digitales.</p>
+        <div class="hero-actions">
+          <button class="cta-button" id="ctaStart" type="button">Iniciar Recorrido</button>
+          <span class="label-note"><span></span>Experiencia SPA</span>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <article class="section scroll-reveal" id="pilares">
+        <div class="section-heading">
+          <h2>Pilares de Formación</h2>
+          <p>Descubre los conocimientos estructurados que definen el ingeniero multimedia: diseño, producción, desarrollo y animación con un enfoque profesional, técnico y creativo.</p>
+        </div>
+        <div class="section-grid columns-two">
+          <section class="glass-panel" aria-labelledby="accordionTitle">
+            <div>
+              <h3 id="accordionTitle">Sistema de Pilares</h3>
+              <p class="hero-copy">Navega la formación con un sistema de acordeón premium que permite explorar contenido académico sólido y estructurado.</p>
+            </div>
+            <div class="accordion" id="accordion">
+              <article class="accordion-item" data-key="0">
+                <button class="accordion-trigger" aria-expanded="true" type="button">
+                  <span class="accordion-title"><span class="pill-icon">D</span> Diseño Multimedia</span>
+                  <span class="accordion-chevron open" aria-hidden="true">▾</span>
+                </button>
+                <div class="accordion-panel" data-open="true">
+                  <div class="accordion-body">
+                    <p>El pilar de Diseño Multimedia integra tipografía avanzada, teoría del color, composiciones visuales y conceptos de interacción para crear interfaces digitales de alto impacto. Se estudian herramientas de prototipado, diseño responsivo, accesibilidad y experiencia de usuario, ofreciendo una base sólida para proyectos editoriales, interactivos y transmedia.</p>
+                    <p>Incluye estudio de formatos vectoriales, pixel art, animaciones SVG, maquetación UX y producción de contenidos adaptativos a plataformas móviles y desktop.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="accordion-item" data-key="1">
+                <button class="accordion-trigger" aria-expanded="false" type="button">
+                  <span class="accordion-title"><span class="pill-icon">A</span> Producción Audiovisual</span>
+                  <span class="accordion-chevron" aria-hidden="true">▾</span>
+                </button>
+                <div class="accordion-panel" data-open="false">
+                  <div class="accordion-body">
+                    <p>Este pilar aborda planificación de proyectos, dirección de arte, iluminación y postproducción. Los estudiantes aprenden narrativa visual, edición no lineal, mezcla de audio y técnicas de captura avanzada para cine, video, streaming y experiencias inmersivas.</p>
+                    <p>Se estudian workflows de cámara, compresión de video, color grading profesional y estrategias multiplataforma para asegurar contenidos eficientes, inclusivos y de alto valor responsivo.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="accordion-item" data-key="2">
+                <button class="accordion-trigger" aria-expanded="false" type="button">
+                  <span class="accordion-title"><span class="pill-icon">W</span> Desarrollo Web</span>
+                  <span class="accordion-chevron" aria-hidden="true">▾</span>
+                </button>
+                <div class="accordion-panel" data-open="false">
+                  <div class="accordion-body">
+                    <p>Desarrollo Web se centra en HTML5 semántico, CSS3 avanzado y JavaScript moderno para crear aplicaciones SPA, experiencias multimedia y componentes interactivos. Incluye prácticas de rendimiento, SEO técnico, progresive enhancement y diseño centrado en el usuario.</p>
+                    <p>Se trabajan interfaces accesibles, animaciones CSS, APIs de navegador, integración con servicios web y seguridad básica para proyectos digitales de alto impacto.</p>
+                  </div>
+                </div>
+              </article>
+              <article class="accordion-item" data-key="3">
+                <button class="accordion-trigger" aria-expanded="false" type="button">
+                  <span class="accordion-title"><span class="pill-icon">3D</span> Animación y Modelado 3D</span>
+                  <span class="accordion-chevron" aria-hidden="true">▾</span>
+                </button>
+                <div class="accordion-panel" data-open="false">
+                  <div class="accordion-body">
+                    <p>El pilar de Animación y Modelado 3D enseña principios de animación, rigging, renderizado y composición 3D para producciones digitales, videojuegos y experiencias inmersivas. Se exploran técnicas de motion graphics y storytelling basado en elementos volumétricos.</p>
+                    <p>Los estudiantes aplican conceptos de modelado orgánico, texturización, iluminación digital y simulación de movimiento para crear contenido interactivo de alto nivel profesional.</p>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="glass-panel media-card" aria-label="Reproductor multimedia profesional">
+            <div class="media-top">
+              <div>
+                <p class="media-subtitle">Reproductor Multimedia</p>
+                <h2 class="media-title">Simulación de Audio Profesional</h2>
+              </div>
+              <span class="player-status" id="audioStatus">Listo</span>
+            </div>
+            <div class="player-controls" role="group" aria-label="Controles de reproducción">
+              <button class="player-button" id="playButton" type="button">Play</button>
+              <button class="player-button" id="pauseButton" type="button">Pause</button>
+              <button class="player-button" id="stopButton" type="button">Stop</button>
+            </div>
+            <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="audioProgress"></div></div>
+            <div class="progress-label"><span id="elapsedTime">0:00</span><span>0:10</span></div>
+            <div class="equalizer" aria-label="Ecualizador animado">
+              <div class="band" data-band="1"></div>
+              <div class="band" data-band="2"></div>
+              <div class="band" data-band="3"></div>
+              <div class="band" data-band="4"></div>
+              <div class="band" data-band="5"></div>
+              <div class="band" data-band="6"></div>
+              <div class="band" data-band="7"></div>
+              <div class="band" data-band="8"></div>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <article class="section scroll-reveal" id="perfil">
+        <div class="section-heading">
+          <h2>Perfil y Campos Ocupacionales</h2>
+          <p>Explora cómo el ingeniero multimedia lidera proyectos de videojuegos, diseño UX/UI y animación digital con habilidades técnicas, creativas y estratégicas.</p>
+        </div>
+        <div class="profile-panel">
+          <section class="glass-panel video-shell" aria-labelledby="videoExperienceTitle">
+            <div class="video-thumb" id="videoCover" role="button" tabindex="0" aria-describedby="videoExperienceTitle" aria-label="Reproducir video de experiencia">
+              <div class="video-thumb-content">
+                <h3 id="videoExperienceTitle">Video Experience</h3>
+                <p>Experiencia ficticia premium con carga simulada y reproducción de barra de progreso para demostrar interacción audiovisual.</p>
+              </div>
+              <div class="play-floating" aria-hidden="true">
+                <span class="play-icon"></span>
+              </div>
+            </div>
+            <div class="video-spinner" id="videoLoader" aria-hidden="true">
+              <div class="spinner-ring"></div>
+            </div>
+            <div class="video-player" id="videoPlayer" aria-hidden="true">
+              <div class="video-player-card">
+                <h4>Reproducción activa</h4>
+                <div class="video-progress"><div class="video-progress-bar" id="videoProgressBar"></div></div>
+                <div class="video-timer"><span id="videoTime">0:00</span><span>0:15</span></div>
+              </div>
+            </div>
+          </section>
+
+          <section class="cards-grid" aria-label="Tarjetas profesionales">
+            <article class="career-card scroll-reveal">
+              <h3>Desarrollo de Videojuegos</h3>
+              <p>Diseño de mecánicas, prototipos interactivos y experiencias multiplataforma para entretenimiento y simulaciones didácticas.</p>
+              <div class="career-actions">
+                <button class="secondary-button modal-open" data-target="modalGame">Ver Más Plan de Estudios</button>
+              </div>
+            </article>
+            <article class="career-card scroll-reveal">
+              <h3>Diseño UX/UI</h3>
+              <p>Creación de interfaces accesibles, flujos de usuario eficientes y soluciones visuales con enfoque centrado en la inclusión y usabilidad.</p>
+              <div class="career-actions">
+                <button class="secondary-button modal-open" data-target="modalUxui">Ver Más Plan de Estudios</button>
+              </div>
+            </article>
+            <article class="career-card scroll-reveal">
+              <h3>Animación Digital y 3D</h3>
+              <p>Producción de motion graphics, modelado generativo y escenas 3D orientadas a narrativas inmersivas y branding interactivo.</p>
+              <div class="career-actions">
+                <button class="secondary-button modal-open" data-target="modal3D">Ver Más Plan de Estudios</button>
+              </div>
+            </article>
+          </section>
+        </div>
+      </article>
+
+      <article class="section scroll-reveal" id="impacto">
+        <div class="section-heading">
+          <h2>Impacto Social y Ético</h2>
+          <p>El ingeniero multimedia no solo crea experiencias, también impulsa prácticas responsables, accesibles y sostenibles en tecnología y comunicación digital.</p>
+        </div>
+        <div class="impact-shell columns-two">
+          <section class="impact-panel">
+            <h3>Ética, inclusión y sostenibilidad tecnológica</h3>
+            <p>Abordamos la ética profesional, inclusión digital y accesibilidad mediante procesos de diseño responsables que garantizan experiencias equitativas. Cada proyecto se piensa con un enfoque social que respeta diversidad, privacidad y el bienestar del usuario.</p>
+            <p>La innovación responsable se traduce en contenidos que respetan la cultura, reducen la huella digital y promueven un entorno más justo para audiencias globales.</p>
+          </section>
+          <section class="carousel" id="carousel" aria-label="Carrusel de proyectos sociales">
+            <div class="slides" id="slides">
+              <article class="slide" aria-roledescription="slide" aria-label="Proyecto Social 1">
+                <h3>Transformación Social con Multimedia</h3>
+                <p>Un proyecto de video interactivo para comunidades que promueve alfabetización digital y participa a jóvenes en creación de contenido responsable.</p>
+              </article>
+              <article class="slide" aria-roledescription="slide" aria-label="Proyecto Social 2">
+                <h3>Campaña Inclusiva de Accesibilidad</h3>
+                <p>Desarrollamos una campaña UX con adaptación para movilidad reducida, lectores de pantalla y navegación por voz, con un enfoque de diseño universal.</p>
+              </article>
+              <article class="slide" aria-roledescription="slide" aria-label="Proyecto Social 3">
+                <h3>Educación Digital Responsable</h3>
+                <p>Creación de un hub multimedia para la formación ética de estudiantes, integrando narrativas, microdocumentales y soluciones interactivas de bajo consumo.</p>
+              </article>
+            </div>
+            <div class="carousel-controls">
+              <button class="carousel-button" id="prevSlide" aria-label="Proyecto anterior">‹</button>
+              <button class="carousel-button" id="nextSlide" aria-label="Proyecto siguiente">›</button>
+            </div>
+            <div class="dots" id="carouselDots" role="tablist"></div>
+          </section>
+        </div>
+      </article>
+    </main>
+
+    <footer class="footer">
+      © 2026 - Planificación e Ingeniería Multimedia UNAD | Diseñado por: Esteban Romero
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h3 id="modalTitle">Detalle del Plan</h3>
+        <button class="modal-close" id="modalClose" aria-label="Cerrar modal">✕</button>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      const carouselData = [
+        { title: 'Transformación Social con Multimedia', content: 'Un proyecto de video interactivo para comunidades que promueve alfabetización digital y participa a jóvenes en creación de contenido responsable.' },
+        { title: 'Campaña Inclusiva de Accesibilidad', content: 'Desarrollamos una campaña UX con adaptación para movilidad reducida, lectores de pantalla y navegación por voz, con un enfoque de diseño universal.' },
+        { title: 'Educación Digital Responsable', content: 'Creación de un hub multimedia para la formación ética de estudiantes, integrando narrativas, microdocumentales y soluciones interactivas de bajo consumo.' }
+      ];
+
+      const navLinks = document.querySelectorAll('.nav-link');
+      const header = document.querySelector('header');
+      const heroContent = document.querySelector('.hero-content');
+      const heroParticles = document.querySelector('.hero-particles');
+      const ctaButton = document.getElementById('ctaStart');
+      const accordion = document.getElementById('accordion');
+      const audioStatus = document.getElementById('audioStatus');
+      const audioProgress = document.getElementById('audioProgress');
+      const elapsedTime = document.getElementById('elapsedTime');
+      const playButton = document.getElementById('playButton');
+      const pauseButton = document.getElementById('pauseButton');
+      const stopButton = document.getElementById('stopButton');
+      const equalizerBands = document.querySelectorAll('.band');
+      const videoCover = document.getElementById('videoCover');
+      const videoLoader = document.getElementById('videoLoader');
+      const videoPlayer = document.getElementById('videoPlayer');
+      const videoProgressBar = document.getElementById('videoProgressBar');
+      const videoTime = document.getElementById('videoTime');
+      const modalBackdrop = document.getElementById('modalBackdrop');
+      const modalClose = document.getElementById('modalClose');
+      const modalContent = document.getElementById('modalContent');
+      const modalButtons = document.querySelectorAll('.modal-open');
+      const slides = document.getElementById('slides');
+      const prevSlide = document.getElementById('prevSlide');
+      const nextSlide = document.getElementById('nextSlide');
+      const carouselDots = document.getElementById('carouselDots');
+      const scrollSections = document.querySelectorAll('main article, .glass-panel, .career-card, .carousel');
+
+      let audioTimer = null;
+      let audioProgressValue = 0;
+      let audioState = 'stopped';
+      let videoTimer = null;
+      let videoSeconds = 0;
+      let currentSlide = 0;
+      let autoplayId = null;
+
+      const sectionMap = {
+        inicio: document.getElementById('inicio'),
+        pilares: document.getElementById('pilares'),
+        perfil: document.getElementById('perfil'),
+        impacto: document.getElementById('impacto')
+      };
+
+      const openModalData = {
+        modalGame: {
+          title: 'Desarrollo de Videojuegos',
+          content: `<p>El plan se enfoca en la creación de experiencias interactivas, simulaciones y videojuegos con base en motores gráficos, prototipado de mecánicas y desarrollo multiplataforma.</p><h4>Competencias</h4><ul><li>Análisis de gameplay y diseño de niveles.</li><li>Programación de interactividad y física básica.</li><li>Diseño de audio inmersivo y narrativa visual.</li></ul><h4>Asignaturas</h4><ul><li>Lógica de programación para videojuegos.</li><li>Diseño de interfaces interactivas.</li><li>Producción de contenido multimedia.</li></ul><h4>Herramientas</h4><ul><li>Unity básico, Blender, Adobe Premiere, Figma.</li></ul><h4>Perfil laboral</h4><ul><li>Desarrollador de videojuegos.</li><li>Diseñador de experiencias lúdicas.</li><li>Productor de prototipos interactivos.</li></ul>`
+        },
+        modalUxui: {
+          title: 'Diseño UX/UI',
+          content: `<p>El plan enfatiza accesibilidad, usabilidad y diseño centrado en el usuario para interfaces digitales sofisticadas y soluciones empresariales.</p><h4>Competencias</h4><ul><li>Mapeo de experiencia de usuario.</li><li>Arquitectura de información para interfaces.</li><li>Diseño de prototipos interactivos y pruebas con usuarios.</li></ul><h4>Asignaturas</h4><ul><li>Investigación UX y análisis de usuarios.</li><li>Diseño de interacción avanzada.</li><li>Marketing digital y comunicación visual.</li></ul><h4>Herramientas</h4><ul><li>Figma, Adobe XD, Miro, Sketch.</li></ul><h4>Perfil laboral</h4><ul><li>Diseñador UX/UI.</li><li>Investigador de experiencia de usuario.</li><li>Consultor de accesibilidad digital.</li></ul>`
+        },
+        modal3D: {
+          title: 'Animación Digital y 3D',
+          content: `<p>Este plan combina modelado digital, rigging y animación 3D para producciones multimedia avanzadas y contenidos inmersivos de alto impacto.</p><h4>Competencias</h4><ul><li>Modelado de superficies y escenas.</li><li>Animación de personajes y motion graphics.</li><li>Renderizado y postproducción visual.</li></ul><h4>Asignaturas</h4><ul><li>Introducción a 3D y composición.</li><li>Animación digital avanzada.</li><li>Simulación de efectos y producción visual.</li></ul><h4>Herramientas</h4><ul><li>Blender, After Effects, Substance, Cinema 4D.</li></ul><h4>Perfil laboral</h4><ul><li>Animador digital.</li><li>Artista 3D especializado.</li><li>Editor de motion graphics.</li></ul>`
+        }
+      };
+
+      const formatTime = seconds => {
+        const minutes = Math.floor(seconds / 60);
+        const remainder = seconds % 60;
+        return `${minutes}:${remainder.toString().padStart(2, '0')}`;
+      };
+
+      const updateAudioUI = () => {
+        audioProgress.style.width = `${(audioProgressValue / 10) * 100}%`;
+        elapsedTime.textContent = formatTime(audioProgressValue);
+        audioStatus.textContent = audioState === 'playing' ? 'Reproduciendo' : audioState === 'paused' ? 'Pausado' : 'Listo';
+        equalizerBands.forEach((band, index) => {
+          band.classList.toggle('playing', audioState === 'playing');
+          band.classList.toggle('paused', audioState === 'paused');
+          band.classList.toggle('completed', audioState === 'completed');
+          band.style.animationDuration = `${0.7 + index * 0.08}s`;
+        });
+      };
+
+      const startAudio = () => {
+        if (audioState === 'playing') return;
+        audioState = 'playing';
+        updateAudioUI();
+        clearInterval(audioTimer);
+        audioTimer = setInterval(() => {
+          if (audioProgressValue >= 10) {
+            audioState = 'completed';
+            clearInterval(audioTimer);
+            updateAudioUI();
+            return;
+          }
+          audioProgressValue += 1;
+          updateAudioUI();
+        }, 1000);
+      };
+
+      const pauseAudio = () => {
+        if (audioState !== 'playing') return;
+        audioState = 'paused';
+        clearInterval(audioTimer);
+        updateAudioUI();
+      };
+
+      const stopAudio = () => {
+        audioState = 'stopped';
+        audioProgressValue = 0;
+        clearInterval(audioTimer);
+        updateAudioUI();
+      };
+
+      const startHeroParticles = () => {
+        const count = 28;
+        for (let i = 0; i < count; i += 1) {
+          const particle = document.createElement('span');
+          particle.className = 'particle';
+          const size = Math.random() * 10 + 6;
+          particle.style.width = `${size}px`;
+          particle.style.height = `${size}px`;
+          particle.style.left = `${Math.random() * 100}%`;
+          particle.style.top = `${Math.random() * 100}%`;
+          particle.style.animationDuration = `${8 + Math.random() * 10}s`;
+          particle.style.animationDelay = `${Math.random() * 4}s`;
+          particle.style.opacity = `${0.25 + Math.random() * 0.6}`;
+          heroParticles.appendChild(particle);
+        }
+      };
+
+      const scrollToSection = name => {
+        const section = sectionMap[name];
+        if (!section) return;
+        const y = section.getBoundingClientRect().top + window.scrollY - 96;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      };
+
+      const handleNavClick = event => {
+        const link = event.currentTarget;
+        event.preventDefault();
+        const href = link.getAttribute('href').replace('#', '');
+        scrollToSection(href);
+      };
+
+      const setActiveNav = targetId => {
+        navLinks.forEach(link => {
+          const href = link.getAttribute('href').replace('#', '');
+          const active = href === targetId;
+          link.classList.toggle('active', active);
+          link.setAttribute('aria-current', active ? 'page' : 'false');
+        });
+      };
+
+      const onScroll = () => {
+        const scrollY = window.scrollY;
+        header.classList.toggle('scrolled', scrollY > 24);
+        const sectionNames = ['impacto', 'perfil', 'pilares', 'inicio'];
+        for (const name of sectionNames) {
+          const section = sectionMap[name];
+          if (!section) continue;
+          const rect = section.getBoundingClientRect();
+          if (rect.top <= 120 && rect.bottom > 120) {
+            setActiveNav(name);
+            break;
+          }
+        }
+      };
+
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      const initReveal = () => {
+        const reveals = document.querySelectorAll('.scroll-reveal');
+        reveals.forEach(item => revealObserver.observe(item));
+      };
+
+      const handleAccordion = event => {
+        const trigger = event.currentTarget;
+        const item = trigger.closest('.accordion-item');
+        const panel = item.querySelector('.accordion-panel');
+        const open = panel.getAttribute('data-open') === 'true';
+        document.querySelectorAll('.accordion-panel').forEach(p => {
+          p.setAttribute('data-open', 'false');
+          p.previousElementSibling.querySelector('.accordion-chevron').classList.remove('open');
+          p.previousElementSibling.setAttribute('aria-expanded', 'false');
+        });
+        if (!open) {
+          panel.setAttribute('data-open', 'true');
+          trigger.querySelector('.accordion-chevron').classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      };
+
+      const startVideoExperience = () => {
+        videoCover.setAttribute('aria-hidden', 'true');
+        videoCover.style.pointerEvents = 'none';
+        videoLoader.classList.add('active');
+        setTimeout(() => {
+          videoLoader.classList.remove('active');
+          videoPlayer.classList.add('active');
+          let loaded = 0;
+          videoProgressBar.style.width = '0%';
+          videoTime.textContent = '0:00';
+          clearInterval(videoTimer);
+          videoTimer = setInterval(() => {
+            loaded += 1;
+            videoProgressBar.style.width = `${(loaded / 15) * 100}%`;
+            videoTime.textContent = formatTime(loaded);
+            if (loaded >= 15) {
+              clearInterval(videoTimer);
+            }
+          }, 1000);
+        }, 1400);
+      };
+
+      const openModal = (type) => {
+        const data = openModalData[type];
+        if (!data) return;
+        modalContent.innerHTML = `<h4>${data.title}</h4>${data.content}`;
+        modalBackdrop.classList.add('open');
+        modalBackdrop.setAttribute('aria-hidden', 'false');
+        modalClose.focus();
+      };
+
+      const closeModal = () => {
+        modalBackdrop.classList.remove('open');
+        modalBackdrop.setAttribute('aria-hidden', 'true');
+      };
+
+      const changeSlide = (direction) => {
+        currentSlide = (currentSlide + direction + carouselData.length) % carouselData.length;
+        slides.style.transform = `translateX(-${currentSlide * 100}%)`;
+        updateDots();
+      };
+
+      const updateDots = () => {
+        const dots = carouselDots.querySelectorAll('.dot');
+        dots.forEach((dot, index) => dot.classList.toggle('active', index === currentSlide));
+      };
+
+      const createDots = () => {
+        carouselDots.innerHTML = '';
+        carouselData.forEach((item, index) => {
+          const dot = document.createElement('button');
+          dot.className = 'dot';
+          dot.type = 'button';
+          dot.setAttribute('aria-label', `Ir al proyecto ${index + 1}`);
+          dot.addEventListener('click', () => {
+            currentSlide = index;
+            slides.style.transform = `translateX(-${index * 100}%)`;
+            updateDots();
+            resetAutoplay();
+          });
+          carouselDots.appendChild(dot);
+        });
+        updateDots();
+      };
+
+      const resetAutoplay = () => {
+        clearInterval(autoplayId);
+        autoplayId = setInterval(() => changeSlide(1), 6000);
+      };
+
+      const showHeroContent = () => {
+        heroContent.classList.add('visible');
+      };
+
+      const initScrollNavigation = () => {
+        navLinks.forEach(link => link.addEventListener('click', handleNavClick));
+      };
+
+      const initSections = () => {
+        document.querySelectorAll('.accordion-trigger').forEach(trigger => trigger.addEventListener('click', handleAccordion));
+        ctaButton.addEventListener('click', () => {
+          ctaButton.disabled = true;
+          ctaButton.classList.add('active');
+          setTimeout(() => {
+            scrollToSection('pilares');
+            ctaButton.disabled = false;
+          }, 220);
+        });
+        playButton.addEventListener('click', startAudio);
+        pauseButton.addEventListener('click', pauseAudio);
+        stopButton.addEventListener('click', stopAudio);
+        videoCover.addEventListener('click', startVideoExperience);
+        videoCover.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            startVideoExperience();
+          }
+        });
+        modalButtons.forEach(button => {
+          button.addEventListener('click', () => openModal(button.dataset.target));
+        });
+        modalClose.addEventListener('click', closeModal);
+        modalBackdrop.addEventListener('click', event => {
+          if (event.target === modalBackdrop) closeModal();
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && modalBackdrop.classList.contains('open')) {
+            closeModal();
+          }
+        });
+      };
+
+      const initCarousel = () => {
+        createDots();
+        resetAutoplay();
+        prevSlide.addEventListener('click', () => { changeSlide(-1); resetAutoplay(); });
+        nextSlide.addEventListener('click', () => { changeSlide(1); resetAutoplay(); });
+        const carousel = document.getElementById('carousel');
+        carousel.addEventListener('mouseenter', () => clearInterval(autoplayId));
+        carousel.addEventListener('mouseleave', resetAutoplay);
+      };
+
+      const init = () => {
+        startHeroParticles();
+        showHeroContent();
+        initScrollNavigation();
+        initSections();
+        initReveal();
+        initCarousel();
+        updateAudioUI();
+        window.addEventListener('scroll', onScroll);
+        onScroll();
+      };
+
+      init();
+    })();
+  </script>
+</body>
+</html>
